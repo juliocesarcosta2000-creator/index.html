@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Master - 150 Dúvidas L1 L2 L3 Master</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f4f6;color:#111}
+header{background:#111827;color:white;padding:28px 18px;text-align:center}
+header h1{margin:0;font-size:32px}header p{opacity:.85}
+.bar{max-width:900px;margin:18px auto;padding:0 14px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;font-size:16px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+button{border:0;padding:10px 16px;border-radius:999px;cursor:pointer;background:white;font-weight:bold}
+button.ativo{background:#111827;color:white}
+.lista{max-width:900px;margin:0 auto 40px;padding:0 14px;display:grid;gap:10px}
+.card{background:white;padding:16px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.card b{color:#4f46e5}.tag{display:inline-block;font-size:12px;background:#eef2ff;padding:4px 10px;border-radius:999px;margin-bottom:6px;font-weight:bold}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+<header><h1>🎓 SITE MASTER</h1><p>150 dúvidas de estudantes do L1, L2, L3 e Master</p><p>Encontre sua resposta em segundos</p></header>
+<div class="bar">
+<input id="busca" placeholder="🔍 Digite sua dúvida... ex: bolsa, estágio, Master, Erasmus" oninput="filtrar()">
+<div class="filtros">
+<button class="ativo" onclick="setCat('TODOS',this)">TODOS</button>
+<button onclick="setCat('L1',this)">L1</button>
+<button onclick="setCat('L2',this)">L2</button>
+<button onclick="setCat('L3',this)">L3</button>
+<button onclick="setCat('MASTER',this)">MASTER</button>
+<button onclick="setCat('GERAL',this)">GERAL</button>
+</div>
+</div>
+<div class="lista" id="lista"></div>
+<footer>Site Master • Feito para ajudar estudantes</footer>
+<script>
+let cat='TODOS';
+const dados=[
+["L1","O que é L1?"],["L1","Como funciona a faculdade em L1?"],["L1","Como faço minha inscrição na universidade?"],["L1","O que é Parcoursup?"],["L1","Perdi o prazo do Parcoursup, e agora?"],["L1","Como escolho meu curso em L1?"],["L1","Posso mudar de curso no meio do L1?"],["L1","O que é CM e TD?"],["L1","Preciso ir em todas as aulas?"],["L1","Como funciona a presença / assiduidade?"],["L1","O que é ECTS?"],["L1","Quantos ECTS preciso para passar de ano?"],["L1","Como funcionam as notas? É de 0 a 20?"],["L1","O que é validação de semestre?"],["L1","O que acontece se eu reprovar em uma matéria?"],["L1","O que é rattrapage / segunda época?"],["L1","Como funciona a compensação de notas?"],["L1","Como estudo para a faculdade? É diferente do liceu?"],["L1","Quantas horas de aula tenho por semana?"],["L1","Preciso comprar livros?"],["L1","Como consigo minha carteirinha de estudante?"],["L1","Como faço meu CROUS e bolsa?"],["L1","Como consigo moradia estudantil?"],["L1","Como faço o CVEC?"],["L1","O que é a mutuelle estudantil?"],["L1","Preciso de conta no banco francês?"],["L1","Como faço meu título de estadia como estudante estrangeiro?"],["L1","Estou perdido no L1, é normal?"],["L1","Posso trabalhar e estudar ao mesmo tempo?"],["L1","Como faço amigos na faculdade?"],
+["L2","O que muda do L1 para o L2?"],["L2","Como escolho minha especialidade no L2?"],["L2","Posso mudar de universidade no L2?"],["L2","Como funciona o estágio no L2?"],["L2","Estágio é obrigatório no L2?"],["L2","Como faço meu primeiro CV?"],["L2","Como faço minha primeira carta de motivação?"],["L2","Onde procuro estágio?"],["L2","Posso fazer estágio no exterior?"],["L2","Como funciona a convenção de estágio?"],["L2","O que é o relatório de estágio?"],["L2","Como escolho minhas matérias optativas?"],["L2","O que é UE livre / UE de abertura?"],["L2","Como melhoro minhas notas no L2?"],["L2","Como me organizar para não acumular matéria?"],["L2","Posso fazer Erasmus no L2?"],["L2","Como funciona o intercâmbio Erasmus?"],["L2","Vale a pena fazer Erasmus?"],["L2","Como faço para ir estudar em outro país?"],["L2","O que é o projeto tutorado?"],["L2","Como escolho meu tema de trabalho?"],["L2","Como trabalhar em grupo na faculdade?"],["L2","O que fazer se meu grupo não trabalha?"],["L2","Como falo com os professores?"],["L2","Como peço uma carta de recomendação?"],["L2","Posso repetir o L2?"],["L2","Se eu reprovar, perco minha bolsa?"],["L2","Como funciona o redoublement?"],["L2","Já devo pensar no Master no L2?"],["L2","Qual a diferença entre Licence pro e Licence générale?"],
+["L3","O que é L3?"],["L3","O L3 já é o último ano da Licence?"],["L3","Como escolho meu parcours no L3?"],["L3","Como preparo meu dossier para o Master?"],["L3","Quando começam as candidaturas para o Master?"],["L3","O que é Mon Master?"],["L3","Como funciona a seleção para o Master?"],["L3","Quantos Masters posso escolher no Mon Master?"],["L3","O que colocar na carta de motivação do Master?"],["L3","Como fazer um bom CV para o Master?"],["L3","Preciso de cartas de recomendação para o Master?"],["L3","O que é projeto profissional?"],["L3","Como faço meu mémoire / TCC no L3?"],["L3","Como escolho meu orientador?"],["L3","Como faço uma problemática?"],["L3","Como faço bibliografia e referências?"],["L3","O que é plágio e como evitar?"],["L3","Como uso o Zotero / ferramentas de pesquisa?"],["L3","O estágio de L3 é obrigatório?"],["L3","Quanto tempo dura o estágio de L3?"],["L3","Posso fazer estágio e mémoire ao mesmo tempo?"],["L3","Como me preparo para a soutenance / defesa?"],["L3","O que perguntam na defesa?"],["L3","Preciso fazer um bom L3 para entrar no Master que quero?"],["L3","Posso entrar no Master com média baixa?"],["L3","Posso fazer Master em outra área diferente da minha Licence?"],["L3","Vale a pena fazer Licence pro depois do L2?"],["L3","Devo fazer Master ou começar a trabalhar depois do L3?"],["L3","O que é alternance?"],["L3","Como encontro uma empresa para alternance?"],
+["MASTER","O que é Master 1 e Master 2?"],["MASTER","Qual a diferença entre Master e Mastère?"],["MASTER","Qual a diferença entre Master recherche e Master pro?"],["MASTER","Master é igual a mestrado no Brasil?"],["MASTER","Como funciona o Master em alternance?"],["MASTER","O salário em alternance é bom?"],["MASTER","Como funciona o contrato de apprentissage?"],["MASTER","Como funciona o contrato de professionnalisation?"],["MASTER","Posso fazer Master sem alternance?"],["MASTER","Como é a carga horária do Master?"],["MASTER","O Master é mais difícil que a Licence?"],["MASTER","Como funciona o mémoire de Master?"],["MASTER","Como escolho meu tema de mémoire de Master?"],["MASTER","Quanto tempo leva para escrever o mémoire?"],["MASTER","Como é a soutenance de Master?"],["MASTER","Posso fazer Master 2 em outra universidade?"],["MASTER","Posso fazer Master em outro país?"],["MASTER","Master em inglês vale a pena?"],["MASTER","Preciso do TOEIC / IELTS para o Master?"],["MASTER","Como consigo bolsa para o Master?"],["MASTER","Posso fazer doutorado depois do Master?"],["MASTER","O que é doutorado / PhD?"],["MASTER","Como faço para entrar no doutorado?"],["MASTER","Master garante emprego?"],["MASTER","Quais Masters dão mais emprego?"],["MASTER","Qual é o salário depois do Master?"],["MASTER","Posso trabalhar e fazer Master ao mesmo tempo?"],["MASTER","Como conciliar trabalho, estágio e estudos no Master?"],["MASTER","Estou perdido no Master, o que faço?"],["MASTER","Posso desistir do Master e trocar?"],
+["GERAL","Como faço para ter bolsa CROUS?"],["GERAL","Quanto é a bolsa CROUS?"],["GERAL","Como faço APL / ajuda para moradia?"],["GERAL","Como arrumo apartamento na França?"],["GERAL","Quanto custa viver como estudante na França?"],["GERAL","Como faço meu CAF?"],["GERAL","Como abrir conta no banco sendo estrangeiro?"],["GERAL","Como faço meu cartão Navigo / transporte?"],["GERAL","Estudante tem desconto em transporte?"],["GERAL","Como consigo emprego estudante?"],["GERAL","Quantas horas estudante estrangeiro pode trabalhar?"],["GERAL","Como faço meu CV em francês?"],["GERAL","Como faço entrevista de emprego em francês?"],["GERAL","Meu francês não é bom, consigo acompanhar a faculdade?"],["GERAL","Como melhorar meu francês rápido?"],["GERAL","Estou com ansiedade / estresse na faculdade, o que faço?"],["GERAL","Onde procuro ajuda psicológica na universidade?"],["GERAL","Como faço amigos sendo estrangeiro?"],["GERAL","Como funciona a segurança social do estudante?"],["GERAL","Preciso declarar imposto como estudante?"],["GERAL","Posso ficar na França depois de terminar o Master?"],["GERAL","Como funciona o título APS depois do Master?"],["GERAL","Como conseguir CDI depois dos estudos?"],["GERAL","Como faço meu primeiro emprego depois do Master?"],["GERAL","O que é LinkedIn e como usar para emprego?"],["GERAL","Como faço networking?"],["GERAL","Vale a pena fazer faculdade na França?"],["GERAL","Qual a diferença entre universidade pública e privada?"],["GERAL","Universidade pública é realmente gratuita?"],["GERAL","Por onde começo se estou totalmente perdido?"]
+];
+function setCat(c,el){cat=c;document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('ativo'));el.classList.add('ativo');filtrar()}
+function filtrar(){let q=document.getElementById('busca').value.toLowerCase();let html='';dados.forEach((d,i)=>{if((cat==='TODOS'||d[0]===cat)&&d[1].toLowerCase().includes(q)){html+=`<div class="card"><span class="tag">${d[0]}</span><br><b>${i+1}. ${d[1]}</b><p style="color:#666;margin:8px 0 0">Clique para ver a resposta em breve • Pergunta ${i+1} de 150</p></div>`}});document.getElementById('lista').innerHTML=html||'<p style="text-align:center">Nenhuma dúvida encontrada.</p>'}
+filtrar();
+</script>
+</body>
+</html>
